@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Campo Elétrico Fácil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px;
+      background: rgba(0,0,0,0.4);
+    }
+
+    section {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      color: black;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    input {
+      padding: 8px;
+      margin: 5px;
+      width: 100px;
+    }
+
+    button {
+      padding: 10px 15px;
+      background: #2a5298;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e3c72;
+    }
+
+    .resultado {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚡ Campo Elétrico Fácil</h1>
+  <p>Aprenda de forma simples e rápida</p>
+</header>
+
+<section>
+
+  <div class="card">
+    <h2>📖 O que é Campo Elétrico?</h2>
+    <p>
+      Campo elétrico é a região ao redor de uma carga elétrica onde outras cargas sofrem força.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>📐 Fórmula</h2>
+    <p>O campo elétrico é calculado por:</p>
+
+    <p><b>E = k · Q / d²</b></p>
+
+    <p>
+      Onde:<br>
+      <b>E</b> = campo elétrico<br>
+      <b>k</b> = constante (9 × 10⁹)<br>
+      <b>Q</b> = carga<br>
+      <b>d</b> = distância
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🧠 Exemplo</h2>
+    <p>
+      Uma carga de 2C está a 3m de distância.<br>
+      Qual o campo elétrico?
+    </p>
+
+    <p>
+      E = 9×10⁹ × 2 / 3² = <b>2×10⁹ N/C</b>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🧮 Calculadora</h2>
+
+    <label>Carga (Q):</label><br>
+    <input type="number" id="q"><br>
+
+    <label>Distância (d):</label><br>
+    <input type="number" id="d"><br><br>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+</section>
+
+<script>
+  function calcular() {
+    const k = 9e9;
+    const q = parseFloat(document.getElementById("q").value);
+    const d = parseFloat(document.getElementById("d").value);
+
+    if (!q || !d) {
+      document.getElementById("resultado").innerText = "Preencha os valores!";
+      return;
+    }
+
+    const E = k * q / (d * d);
+
+    document.getElementById("resultado").innerText =
+      "Campo Elétrico: " + E.toExponential(2) + " N/C";
+  }
+</script>
+
+</body>
+</html>
